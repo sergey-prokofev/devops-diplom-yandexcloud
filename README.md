@@ -112,7 +112,7 @@ docker push <ваш_логин>/<имя образа>:<тег>
 Ожидаемый результат:
 
 1. Git репозиторий с тестовым приложением и Dockerfile.
-2. Регистри с собранным docker image. В качестве регистри DockerHub - [registry](https://hub.docker.com/repository/docker/sergey282/test_web_application/gen).
+2. Регистри с собранным docker image. В качестве регистри DockerHub - [registry](https://hub.docker.com/repository/docker/sergey282/test_web_application/general).
 
 
 ## Подготовка cистемы мониторинга и деплой приложения
@@ -439,7 +439,7 @@ K8S_MASTER_SSH_KEY - приватный SSH ключ
 2. Пример pull request с комментариями созданными atlantis'ом.
 - [atlantis](http://atlantis.test-prokofev.ru)
 3. Репозиторий с конфигурацией ansible.
-- [kubespray](https://github.com/sergey-prokofev/terraform-diplom/tree/main/kubespray)
+- [kubespray](https://github.com/kubernetes-sigs/kubespray)
 4. Репозиторий с Dockerfile тестового приложения и ссылка на собранный docker image.
 - [web-diplom](https://github.com/sergey-prokofev/web-diplom)
 - [docker image](https://hub.docker.com/repository/docker/sergey282/test_web_application/general)
