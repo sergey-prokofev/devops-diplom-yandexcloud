@@ -1,0 +1,41 @@
+github:
+  user: "sergey-prokofev"  # без символа @
+  token: "existingSecret/atlantis-vcs#token"  # ссылка на секрет
+  secret: "existingSecret/atlantis-vcs#webhook-secret"  # ссылка на секрет
+
+orgAllowlist: "github.com/sergey-prokofev/terraform-diplom"  # Разрешенные репозитории
+
+# Настройки сервиса
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 4141
+
+
+# Ресурсы
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+
+# Настройки ингресса (если требуется)
+ingress:
+  enabled: true
+  ingressClassName: nginx 
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  host: "atlantis.test-prokofev.ru"
+  path: /
+
+# Постоянное хранилище для данных Atlantis (планов)
+volumeClaim:
+  enabled: true
+  # -- Disk space available to check out repositories.
+  dataStorage: 5Gi
+  # -- Storage class name (if possible, use a resizable one).
+  storageClassName: ""
+  accessModes: ["ReadWriteOnce"]
